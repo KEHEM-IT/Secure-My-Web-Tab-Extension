@@ -1,0 +1,12 @@
+/* Secure My Web Tab - Overlay base reset (applied to page, not shadow DOM) */
+/* The actual overlay styles are injected inline via Shadow DOM */
+
+#smwt-overlay-host {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  pointer-events: auto !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}

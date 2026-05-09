@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure My Web Tab — Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L3 7V12C3 16.55 7.16 20.74 12 22C16.84 20.74 21 16.55 21 12V7L12 2Z"
+                            fill="rgba(99,102,241,0.2)" stroke="#818cf8" stroke-width="1.5" stroke-linejoin="round" />
+                        <path d="M9 12l2 2 4-4" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-name">Secure My Web Tab</div>
+                    <div class="brand-version">v1.0.0</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="general">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    General
+                </button>
+                <button class="nav-item" data-tab="sites">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="2" y1="12" x2="22" y2="12" />
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                    </svg>
+                    Protected Sites
+                </button>
+                <button class="nav-item" data-tab="security">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    Security
+                </button>
+                <button class="nav-item" data-tab="backup">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <polyline points="1 4 1 10 7 10" />
+                        <path d="M3.51 15a9 9 0 1 0 .49-3.5" />
+                    </svg>
+                    Backup & Restore
+                </button>
+                <button class="nav-item" data-tab="about">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                    About
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Content -->
+        <main class="content">
+
+            <!-- ── General ─────────────────────────────────────────────────────── -->
+            <section id="tab-general" class="tab-section active">
+                <div class="section-title">
+                    <h1>General Settings</h1>
+                    <p>Configure how Secure My Web Tab behaves</p>
+                </div>
+
+                <div class="settings-group">
+                    <div class="group-label">Auto-Lock</div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-name">Auto-lock timeout</div>
+                            <div class="setting-desc">Automatically re-lock tabs after this period of inactivity</div>
+                        </div>
+                        <div class="setting-control">
+                            <select id="auto-lock-timeout">
+                                <option value="0">Never</option>
+                                <option value="1">1 minute</option>
+                                <option value="2">2 minutes</option>
+                                <option value="5" selected>5 minutes</option>
+                                <option value="10">10 minutes</option>
+                                <option value="30">30 minutes</option>
+                                <option value="60">1 hour</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-name">Lock on tab switch</div>
+                            <div class="setting-desc">Re-lock a protected tab when you switch to another tab</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="lock-on-tab-switch" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-name">Lock on browser restart</div>
+                            <div class="setting-desc">Clear all sessions when Chrome restarts</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="lock-on-restart" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <div class="group-label">Display</div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-name">Show site name on lock screen</div>
+                            <div class="setting-desc">Display the domain name on the lock overlay</div>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="show-site-name" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-name">Overlay theme</div>
+                            <div class="setting-desc">Appearance of the lock screen</div>
+                        </div>
+                        <div class="setting-control">
+                            <select id="overlay-theme">
+                                <option value="dark" selected>Dark (Recommended)</option>
+                                <option value="light">Light</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="save-bar">
+                    <button class="btn-primary" id="save-general">Save Settings</button>
+                    <span class="save-status" id="general-save-status"></span>
+                </div>
+            </section>
+
+            <!-- ── Sites ──────────────────────────────────────────────────────── -->
+            <section id="tab-sites" class="tab-section">
+                <div class="section-title">
+                    <h1>Protected Sites</h1>
+                    <p>Manage domains that require password unlock</p>
+                </div>
+
+                <div class="add-site-block">
+                    <div class="add-site-inputs">
+                        <input type="text" id="options-add-domain" placeholder="facebook.com" spellcheck="false"
+                            autocomplete="off">
+                        <button class="btn-primary btn-sm" id="options-add-btn">Add Site</button>
+                    </div>
+                    <div class="hint-row">
+                        <span class="hint">Supports wildcards: <code>*.facebook.com</code></span>
+                    </div>
+                    <div class="error-msg" id="options-add-error" style="display:none"></div>
+                </div>
+
+                <div class="sites-table-header">
+                    <span>Domain</span>
+                    <span>Type</span>
+                    <span>Action</span>
+                </div>
+
+                <div id="options-sites-list" class="options-sites-list">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                            <circle cx="12" cy="12" r="10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path
+                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                        </svg>
+                        <p>No protected sites</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Security ───────────────────────────────────────────────────── -->
+            <section id="tab-security" class="tab-section">
+                <div class="section-title">
+                    <h1>Security Settings</h1>
+                    <p>Password and security configuration</p>
+                </div>
+
+                <div class="settings-group">
+                    <div class="group-label">Failed Attempts</div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-name">Max failed attempts</div>
+                            <div class="setting-desc">Lock out after this many incorrect password attempts</div>
+                        </div>
+                        <div class="setting-control">
+                            <select id="failed-attempt-limit">
+                                <option value="3">3 attempts</option>
+                                <option value="5" selected>5 attempts</option>
+                                <option value="10">10 attempts</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-name">Cooldown period</div>
+                            <div class="setting-desc">Wait time after too many failed attempts</div>
+                        </div>
+                        <div class="setting-control">
+                            <select id="cooldown-minutes">
+                                <option value="1">1 minute</option>
+                                <option value="2" selected>2 minutes</option>
+                                <option value="5">5 minutes</option>
+                                <option value="10">10 minutes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <div class="group-label">Change Password</div>
+
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="sec-current-pwd" placeholder="Current password"
+                                autocomplete="current-password">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="sec-new-pwd" placeholder="Min. 6 characters"
+                                autocomplete="new-password">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm New Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="sec-confirm-pwd" placeholder="Repeat new password"
+                                autocomplete="new-password">
+                        </div>
+                    </div>
+                    <div class="error-msg" id="sec-pwd-error" style="display:none"></div>
+                    <button class="btn-primary btn-sm" id="sec-change-pwd-btn">Change Password</button>
+                </div>
+
+                <div class="settings-group danger-zone">
+                    <div class="group-label danger-label">Danger Zone</div>
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <div class="setting-name">Reset Extension</div>
+                            <div class="setting-desc">Clear all data, password, and site list. This cannot be undone.
+                            </div>
+                        </div>
+                        <button class="btn-danger" id="btn-reset-extension">Reset All Data</button>
+                    </div>
+                </div>
+
+                <div class="save-bar">
+                    <button class="btn-primary" id="save-security">Save Security Settings</button>
+                    <span class="save-status" id="security-save-status"></span>
+                </div>
+            </section>
+
+            <!-- ── Backup ─────────────────────────────────────────────────────── -->
+            <section id="tab-backup" class="tab-section">
+                <div class="section-title">
+                    <h1>Backup & Restore</h1>
+                    <p>Export and import your settings and protected site list</p>
+                </div>
+
+                <div class="settings-group">
+                    <div class="group-label">Export</div>
+                    <div class="backup-card">
+                        <div class="backup-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                        </div>
+                        <div class="backup-info">
+                            <div class="backup-title">Export Settings</div>
+                            <div class="backup-desc">Download your protected sites and settings as a JSON file. Password
+                                hash is NOT exported.</div>
+                        </div>
+                        <button class="btn-primary btn-sm" id="btn-export">Export</button>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <div class="group-label">Import</div>
+                    <div class="backup-card">
+                        <div class="backup-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                        </div>
+                        <div class="backup-info">
+                            <div class="backup-title">Import Settings</div>
+                            <div class="backup-desc">Restore from a previously exported settings file.</div>
+                        </div>
+                        <label class="btn-primary btn-sm import-label">
+                            Import
+                            <input type="file" id="import-file" accept=".json" style="display:none">
+                        </label>
+                    </div>
+                    <div class="error-msg" id="import-error" style="display:none"></div>
+                </div>
+            </section>
+
+            <!-- ── About ──────────────────────────────────────────────────────── -->
+            <section id="tab-about" class="tab-section">
+                <div class="section-title">
+                    <h1>About</h1>
+                </div>
+
+                <div class="about-card">
+                    <div class="about-logo">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L3 7V12C3 16.55 7.16 20.74 12 22C16.84 20.74 21 16.55 21 12V7L12 2Z"
+                                fill="rgba(99,102,241,0.2)" stroke="#818cf8" stroke-width="1.5"
+                                stroke-linejoin="round" />
+                            <path d="M9 12l2 2 4-4" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h2>Secure My Web Tab</h2>
+                    <p class="about-version">Version 1.0.0</p>
+                    <p class="about-desc">A production-grade Chrome extension that locks protected websites behind a
+                        secure password screen. Built with Manifest V3, Web Crypto API, and Shadow DOM isolation.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔐</div>
+                        <div class="feature-title">PBKDF2 Hashing</div>
+                        <div class="feature-desc">Passwords hashed with 310,000 iterations — never stored in plain text
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🛡</div>
+                        <div class="feature-title">Shadow DOM Isolation</div>
+                        <div class="feature-desc">Overlay lives in a closed shadow root — immune to page CSS attacks
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⏱</div>
+                        <div class="feature-title">Session Control</div>
+                        <div class="feature-desc">Configurable auto-lock timeout with tab-switch re-locking</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <div class="feature-title">Wildcard Domains</div>
+                        <div class="feature-desc">Protect all subdomains with <code>*.example.com</code> patterns</div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Reset modal -->
+    <div id="modal-reset" class="modal-overlay" style="display:none">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>⚠️ Reset Extension</h2>
+                <button class="modal-close" id="close-reset-modal">✕</button>
+            </div>
+            <p style="color:#94a3b8;font-size:13px;margin-bottom:16px;line-height:1.6">
+                This will permanently delete all protected sites, settings, and your master password. This action
+                <strong style="color:#fca5a5">cannot be undone</strong>.
+            </p>
+            <div class="form-group">
+                <label>Enter your current password to confirm</label>
+                <input type="password" id="reset-confirm-pwd" placeholder="Current password">
+            </div>
+            <div class="error-msg" id="reset-error" style="display:none"></div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn-ghost" id="cancel-reset" style="flex:1">Cancel</button>
+                <button class="btn-danger" id="confirm-reset" style="flex:1">Reset Everything</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast-container"></div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>
