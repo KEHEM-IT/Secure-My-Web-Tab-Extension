@@ -14,19 +14,19 @@
   let mutationObserver = null;
   let statusChecked = false;
 
+  // Stored so blockKeyboard can call it on Enter
+  let _attemptUnlock = null;
+
   // ─── Bootstrap ─────────────────────────────────────────────────────────────
 
   function init() {
-    // Ask background if this tab needs locking
     checkStatus();
 
-    // Listen for lock events dispatched by background.js
     window.addEventListener("smwt:lock", (e) => {
       const domain = e.detail?.site || window.location.hostname;
       showOverlay(domain);
     });
 
-    // Also check when DOM is ready (handles cases where content script fires early)
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", () => {
         if (!isOverlayShown && !statusChecked) checkStatus();
@@ -51,10 +51,8 @@
     if (isOverlayShown && overlayRoot) return;
     isOverlayShown = true;
 
-    // Freeze page scroll
     document.documentElement.style.overflow = "hidden";
 
-    // Create isolated shadow DOM to avoid page CSS interference
     overlayRoot = document.createElement("div");
     overlayRoot.id = "smwt-overlay-host";
     overlayRoot.style.cssText = `
@@ -64,31 +62,24 @@
       display: block !important;
     `;
 
-    // Use closed shadow root for security
     shadowRoot = overlayRoot.attachShadow({ mode: "closed" });
 
-    // Inject styles into shadow
     const style = document.createElement("style");
     style.textContent = getOverlayCSS();
     shadowRoot.appendChild(style);
 
-    // Inject HTML
     const wrapper = document.createElement("div");
     wrapper.innerHTML = getOverlayHTML(domain);
     shadowRoot.appendChild(wrapper);
 
     document.documentElement.appendChild(overlayRoot);
 
-    // Wire events inside shadow DOM
     wireEvents(shadowRoot, domain);
 
-    // Mutation observer: re-inject if overlay is removed
     startMutationObserver();
 
-    // Intercept keydown to prevent interaction with page
     document.addEventListener("keydown", blockKeyboard, true);
 
-    // Focus password input
     setTimeout(() => {
       const input = shadowRoot.querySelector("#smwt-password");
       if (input) input.focus();
@@ -97,6 +88,7 @@
 
   function hideOverlay() {
     isOverlayShown = false;
+    _attemptUnlock = null;
     document.documentElement.style.overflow = "";
     if (overlayRoot) {
       overlayRoot.remove();
@@ -112,7 +104,15 @@
 
   function blockKeyboard(e) {
     if (!isOverlayShown) return;
-    // Stop propagation so page shortcuts don't fire while overlay is shown
+    // Allow Enter to submit — call attemptUnlock directly since the shadow
+    // DOM input's own keydown listener may be swallowed by stopPropagation.
+    if (e.key === "Enter" && _attemptUnlock) {
+      e.preventDefault();
+      e.stopPropagation();
+      _attemptUnlock();
+      return;
+    }
+    // Block everything else from reaching the page beneath the overlay
     e.stopPropagation();
   }
 
@@ -136,7 +136,7 @@
         overlayRoot = null;
         shadowRoot = null;
         isOverlayShown = false;
-        // Re-show after a brief moment to avoid infinite loop
+        _attemptUnlock = null;
         setTimeout(() => checkStatus(), 100);
       }
     });
@@ -193,11 +193,9 @@
           passwordInput.value = "";
           passwordInput.focus();
 
-          if (response?.attemptsLeft !== undefined) {
-            if (attemptsEl) {
-              attemptsEl.textContent = `${response.attemptsLeft} attempt${response.attemptsLeft !== 1 ? "s" : ""} remaining`;
-              attemptsEl.style.display = "block";
-            }
+          if (response?.attemptsLeft !== undefined && attemptsEl) {
+            attemptsEl.textContent = `${response.attemptsLeft} attempt${response.attemptsLeft !== 1 ? "s" : ""} remaining`;
+            attemptsEl.style.display = "block";
           }
         }
       } catch {
@@ -206,13 +204,20 @@
       }
     }
 
+    // Store reference so blockKeyboard can trigger it on Enter
+    _attemptUnlock = attemptUnlock;
+
     if (unlockBtn) {
       unlockBtn.addEventListener("click", attemptUnlock);
     }
 
+    // Also wire directly on the input as a belt-and-suspenders fallback
     if (passwordInput) {
       passwordInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") attemptUnlock();
+        if (e.key === "Enter") {
+          e.preventDefault();
+          attemptUnlock();
+        }
       });
     }
   }
@@ -230,11 +235,9 @@
     const el = root.querySelector("#smwt-error");
     const textEl = root.querySelector("#smwt-error-text");
     if (el) el.style.display = "flex";
-    // Support both inline text and child #smwt-error-text span
     if (textEl) {
       textEl.textContent = msg;
     } else if (el) {
-      // Fallback: set text content on the error container's last text node / span
       const span = el.querySelector("span") || el;
       span.textContent = msg;
     }
@@ -443,7 +446,6 @@
         pointer-events: none;
       }
 
-      /* Shield logo */
       .smwt-logo-wrap {
         display: flex;
         justify-content: center;
@@ -462,7 +464,6 @@
 
       .smwt-shield svg { width: 34px; height: 34px; }
 
-      /* Header */
       .smwt-header { text-align: center; margin-bottom: 28px; }
 
       .smwt-title {
@@ -511,7 +512,6 @@
         line-height: 1.5;
       }
 
-      /* Form */
       .smwt-form { display: flex; flex-direction: column; gap: 16px; }
 
       .smwt-input-group { display: flex; flex-direction: column; gap: 8px; }
@@ -551,9 +551,7 @@
         letter-spacing: 1px;
       }
 
-      .smwt-input[type="text"] {
-        letter-spacing: normal;
-      }
+      .smwt-input[type="text"] { letter-spacing: normal; }
 
       .smwt-input::placeholder { color: #374151; letter-spacing: normal; }
 
@@ -578,7 +576,6 @@
       .smwt-visibility-btn:hover { color: #94a3b8; }
       .smwt-visibility-btn svg { width: 16px; height: 16px; }
 
-      /* Error */
       .smwt-error {
         display: flex;
         align-items: center;
@@ -600,7 +597,6 @@
         padding: 4px 0;
       }
 
-      /* Unlock button */
       .smwt-unlock-btn {
         position: relative;
         width: 100%;
@@ -648,7 +644,6 @@
 
       .smwt-btn-arrow { width: 16px; height: 16px; }
 
-      /* Spinner */
       .smwt-spinner {
         width: 16px; height: 16px;
         border: 2px solid rgba(255,255,255,0.3);
@@ -659,7 +654,6 @@
       }
       @keyframes smwt-spin { to { transform: rotate(360deg); } }
 
-      /* Footer */
       .smwt-footer {
         display: flex;
         align-items: center;
@@ -671,7 +665,6 @@
       }
       .smwt-footer svg { width: 12px; height: 12px; }
 
-      /* Shake animation */
       @keyframes smwt-shake {
         0%, 100% { transform: translateX(0); }
         20% { transform: translateX(-6px); }
@@ -681,7 +674,6 @@
       }
       .smwt-shake { animation: smwt-shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
 
-      /* Success */
       .smwt-success { border-color: rgba(16,185,129,0.4) !important; }
     `;
   }
