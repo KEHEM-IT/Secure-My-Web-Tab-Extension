@@ -337,24 +337,46 @@
             <section id="tab-about" class="tab-section">
                 <div class="section-title">
                     <h1>About</h1>
+                    <p>Extension information and developer details</p>
                 </div>
 
-                <div class="about-card">
-                    <div class="about-logo">
+                <!-- Extension Hero Card -->
+                <div class="about-hero-card">
+                    <div class="about-hero-glow"></div>
+                    <div class="about-ext-logo">
                         <svg viewBox="0 0 24 24" fill="none">
                             <path d="M12 2L3 7V12C3 16.55 7.16 20.74 12 22C16.84 20.74 21 16.55 21 12V7L12 2Z"
-                                fill="rgba(99,102,241,0.2)" stroke="#818cf8" stroke-width="1.5"
+                                fill="rgba(99,102,241,0.25)" stroke="#818cf8" stroke-width="1.5"
                                 stroke-linejoin="round" />
-                            <path d="M9 12l2 2 4-4" stroke="#a5b4fc" stroke-width="1.5" stroke-linecap="round"
+                            <path d="M9 12l2 2 4-4" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round" />
                         </svg>
                     </div>
-                    <h2>Secure My Web Tab</h2>
-                    <p class="about-version">Version 1.0.0</p>
-                    <p class="about-desc">A production-grade Chrome extension that locks protected websites behind a
-                        secure password screen. Built with Manifest V3, Web Crypto API, and Shadow DOM isolation.</p>
+                    <div class="about-hero-info">
+                        <h2 class="about-ext-name">Secure My Web Tab</h2>
+                        <div class="about-ext-meta">
+                            <span class="about-badge about-badge-version">v1.0.0</span>
+                            <span class="about-badge about-badge-manifest">Manifest V3</span>
+                            <span class="about-badge about-badge-chrome">Chrome Extension</span>
+                        </div>
+                        <p class="about-ext-desc">
+                            A production-grade Chrome extension that locks protected websites behind a secure password
+                            screen. Built with Manifest V3, Web Crypto API, and Shadow DOM isolation.
+                        </p>
+                        <a href="https://extensions.kehem.com/secure_my_web_tab" target="_blank"
+                            class="about-ext-link">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                                <polyline points="15 3 21 3 21 9" />
+                                <line x1="10" y1="14" x2="21" y2="3" />
+                            </svg>
+                            View Extension Page
+                        </a>
+                    </div>
                 </div>
 
+                <!-- Features Grid -->
+                <div class="about-section-label">Security Features</div>
                 <div class="feature-grid">
                     <div class="feature-card">
                         <div class="feature-icon">🔐</div>
@@ -363,13 +385,13 @@
                         </div>
                     </div>
                     <div class="feature-card">
-                        <div class="feature-icon">🛡</div>
+                        <div class="feature-icon">🛡️</div>
                         <div class="feature-title">Shadow DOM Isolation</div>
                         <div class="feature-desc">Overlay lives in a closed shadow root — immune to page CSS attacks
                         </div>
                     </div>
                     <div class="feature-card">
-                        <div class="feature-icon">⏱</div>
+                        <div class="feature-icon">⏱️</div>
                         <div class="feature-title">Session Control</div>
                         <div class="feature-desc">Configurable auto-lock timeout with tab-switch re-locking</div>
                     </div>
@@ -378,6 +400,47 @@
                         <div class="feature-title">Wildcard Domains</div>
                         <div class="feature-desc">Protect all subdomains with <code>*.example.com</code> patterns</div>
                     </div>
+                </div>
+
+                <!-- Developer / Company Card -->
+                <div class="about-section-label">Developer</div>
+                <div class="about-dev-card">
+                    <div class="about-dev-logo-wrap">
+                        <img src="../assets/icons/kehem.png" alt="Kehem IT" class="about-dev-logo">
+                    </div>
+                    <div class="about-dev-info">
+                        <div class="about-dev-name">Kehem IT</div>
+                        <div class="about-dev-tagline">Crafting smart software solutions</div>
+                        <div class="about-dev-links">
+                            <a href="https://kehem.com" target="_blank" class="about-dev-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="2" y1="12" x2="22" y2="12" />
+                                    <path
+                                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                                </svg>
+                                kehem.com
+                            </a>
+                            <a href="https://extensions.kehem.com" target="_blank" class="about-dev-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path
+                                        d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z" />
+                                    <line x1="16" y1="8" x2="2" y2="22" />
+                                    <line x1="17.5" y1="15" x2="9" y2="15" />
+                                </svg>
+                                extensions.kehem.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legal Footer -->
+                <div class="about-legal">
+                    <span>© <span id="about-year"></span> Kehem IT. All rights reserved.</span>
+                    <span class="about-legal-dot">·</span>
+                    <a href="https://kehem.com" target="_blank">Privacy Policy</a>
+                    <span class="about-legal-dot">·</span>
+                    <a href="https://extensions.kehem.com/secure_my_web_tab" target="_blank">Support</a>
                 </div>
             </section>
 
@@ -411,6 +474,11 @@
     <div id="toast-container"></div>
 
     <script src="options.js"></script>
+    <script>
+        // Set current year in About footer
+        const yearEl = document.getElementById('about-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+    </script>
 </body>
 
 </html>
